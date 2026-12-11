@@ -1,0 +1,3 @@
+interface:
+  display_name: "Research Schematic"
+  short_description: "Create and verify editable, source-linked research figures"
