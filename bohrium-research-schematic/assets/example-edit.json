@@ -1,9 +1,0 @@
-{
-  "version": "example-2",
-  "sources": {
-    "terminology": {"file": "example-source.txt", "locator": "Edit request, lines 10–11"}
-  },
-  "operations": [
-    {"id": "vessel", "path": [1], "op": "set_text", "value": "Collecting vessel", "refs": ["terminology"]}
-  ]
-}
