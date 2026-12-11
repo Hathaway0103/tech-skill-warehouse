@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "size_mm": [183, 89],
+  "columns": 2,
+  "style": {"font_family": ["DejaVu Sans"], "font_size": 8.5, "line_width": 1.2},
+  "export": {"dpi": 300, "tiff": true},
+  "sources": {
+    "series": {"path": "example-series.csv", "version": "synthetic-v1"},
+    "matrix": {"path": "example-matrix.tsv", "version": "synthetic-v1"}
+  },
+  "panels": [
+    {
+      "id": "kinetics",
+      "kind": "line",
+      "title": "Conductivity over time",
+      "source": "series",
+      "x": "elapsed_min",
+      "y": "conductivity",
+      "group": "condition",
+      "series": [
+        {"value": "standard", "label": "Standard"},
+        {"value": "accelerated", "label": "Accelerated"}
+      ],
+      "x_axis": {"label": "Elapsed time", "unit": "min", "ticks": [0, 10, 20, 30]},
+      "y_axis": {"label": "Conductivity", "unit": "mS cm⁻¹", "limits": [0, 13]},
+      "error": {"mode": "delta", "minus": "sd", "plus": "sd", "meaning": "SD"},
+      "n": "n",
+      "legend": {"loc": "upper left"},
+      "annotations": [
+        {"id": "samples", "text": "Mean ± SD, n = 3 per point", "xy": [0.98, 0.04],
+         "coords": "axes fraction", "align": "right", "offset_pt": [0, 0],
+         "source": "Synthetic example definition and example-series.csv columns sd, n (observed rows)"}
+      ]
+    },
+    {
+      "id": "response",
+      "kind": "heatmap",
+      "title": "Response by process condition",
+      "source": "matrix",
+      "x": "dwell",
+      "y": "temperature",
+      "value": "relative_response",
+      "categories": ["5 min", "15 min", "30 min"],
+      "row_categories": ["25 °C", "35 °C", "45 °C"],
+      "x_axis": {"label": "Dwell time"},
+      "y_axis": {"label": "Temperature"},
+      "value_label": "Relative response",
+      "value_limits": [0, 1],
+      "cmap": "viridis"
+    }
+  ]
+}
