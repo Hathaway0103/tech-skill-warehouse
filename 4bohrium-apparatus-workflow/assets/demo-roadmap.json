@@ -1,0 +1,37 @@
+{
+  "title": "Water-loop validation workflow",
+  "caption": "Synthetic example",
+  "version": "synthetic-1",
+  "font": "sans-serif",
+  "width_mm": 190,
+  "sources": {
+    "r1": {"file": "demo-source.txt", "locator": "Research workflow R1"},
+    "r2": {"file": "demo-source.txt", "locator": "Research workflow R2"},
+    "r3": {"file": "demo-source.txt", "locator": "Research workflow R3"}
+  },
+  "components": [
+    {"id": "prep", "step": 1, "label": "Prepare bench", "slot": [0, 1], "refs": ["r1"], "ports": {
+      "upper": {"side": "R", "fraction": 0.32, "refs": ["r1"]}, "lower": {"side": "R", "fraction": 0.68, "refs": ["r1"]}
+    }},
+    {"id": "calibration", "step": "2a", "label": "Verify\ncalibration", "slot": [1, 0], "refs": ["r2"], "ports": {
+      "in": {"side": "L", "refs": ["r1", "r2"]}, "out": {"side": "R", "refs": ["r2"]}, "retry": {"side": "T", "refs": ["r3"]}
+    }},
+    {"id": "repeatability", "step": "2b", "label": "Measure\nrepeatability", "slot": [1, 2], "refs": ["r2"], "ports": {
+      "in": {"side": "L", "refs": ["r1", "r2"]}, "out": {"side": "R", "refs": ["r2"]}
+    }},
+    {"id": "review", "step": 3, "label": "Check test\nacceptance", "slot": [2, 1], "fill": "#E1F1EA", "refs": ["r3"], "ports": {
+      "calibration": {"side": "L", "fraction": 0.32, "refs": ["r2"]}, "repeatability": {"side": "L", "fraction": 0.68, "refs": ["r2"]},
+      "pass": {"side": "R", "refs": ["r3"]}, "fail": {"side": "T", "refs": ["r3"]}
+    }},
+    {"id": "archive", "step": 4, "label": "Archive logs", "slot": [3, 1], "refs": ["r3"], "ports": {"in": {"side": "L", "refs": ["r3"]}}}
+  ],
+  "connections": [
+    {"id": "prep-calibration", "from": ["prep", "upper"], "to": ["calibration", "in"], "semantic": "sequence", "refs": ["r1", "r2"]},
+    {"id": "prep-repeatability", "from": ["prep", "lower"], "to": ["repeatability", "in"], "semantic": "sequence", "refs": ["r1", "r2"]},
+    {"id": "calibration-report", "from": ["calibration", "out"], "to": ["review", "calibration"], "semantic": "sequence", "refs": ["r2"]},
+    {"id": "repeatability-report", "from": ["repeatability", "out"], "to": ["review", "repeatability"], "semantic": "sequence", "refs": ["r2"]},
+    {"id": "acceptance", "from": ["review", "pass"], "to": ["archive", "in"], "semantic": "sequence", "label": "Accepted", "condition": "Accepted", "refs": ["r3"]},
+    {"id": "recalibrate", "from": ["review", "fail"], "to": ["calibration", "retry"], "semantic": "feedback", "label": "Calibration fails",
+     "condition": "Calibration fails", "label_at": [530, 82], "via": [[662, 90], [398, 90]], "refs": ["r3"]}
+  ]
+}

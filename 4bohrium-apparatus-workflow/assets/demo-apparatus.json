@@ -1,0 +1,42 @@
+{
+  "title": "Water-loop apparatus",
+  "caption": "Synthetic example",
+  "version": "synthetic-1",
+  "font": "sans-serif",
+  "width_mm": 190,
+  "sources": {
+    "a1": {"file": "demo-source.txt", "locator": "Apparatus A1", "version": "synthetic-1"},
+    "a2": {"file": "demo-source.txt", "locator": "Apparatus A2", "version": "synthetic-1"},
+    "a3": {"file": "demo-source.txt", "locator": "Apparatus A3", "version": "synthetic-1"}
+  },
+  "components": [
+    {"id": "reservoir", "label": "Reservoir", "slot": [0, 0], "symbol": "vessel", "refs": ["a1", "a2"], "ports": {
+      "out": {"side": "R", "refs": ["a1"]}, "return_in": {"side": "T", "refs": ["a2"]}
+    }},
+    {"id": "pump", "label": "Pump", "slot": [1, 0], "symbol": "pump", "refs": ["a1"], "ports": {
+      "in": {"side": "L", "refs": ["a1"]}, "out": {"side": "R", "refs": ["a1"]}
+    }},
+    {"id": "filter", "label": "Filter", "slot": [2, 0], "symbol": "filter", "refs": ["a1", "a2", "a3"], "ports": {
+      "in": {"side": "L", "refs": ["a1"]}, "out": {"side": "R", "refs": ["a2"]},
+      "bypass": {"side": "T", "refs": ["a2"]}, "test": {"side": "B", "refs": ["a3"]}
+    }},
+    {"id": "collection", "label": "Collection\nvessel", "slot": [3, 0], "symbol": "vessel", "refs": ["a2"], "ports": {
+      "in": {"side": "L", "refs": ["a2"]}
+    }},
+    {"id": "sensor", "label": "Pressure\nsensor", "slot": [2, 1], "symbol": "sensor", "refs": ["a3"], "ports": {
+      "mount": {"side": "T", "refs": ["a3"]}, "signal": {"side": "R", "refs": ["a3"]}
+    }},
+    {"id": "monitor", "label": "Monitor", "slot": [3, 1], "symbol": "controller", "refs": ["a3"], "ports": {
+      "input": {"side": "L", "refs": ["a3"]}
+    }}
+  ],
+  "connections": [
+    {"id": "water-feed", "from": ["reservoir", "out"], "to": ["pump", "in"], "semantic": "material", "refs": ["a1"]},
+    {"id": "pump-discharge", "from": ["pump", "out"], "to": ["filter", "in"], "semantic": "material", "refs": ["a1"]},
+    {"id": "collection-flow", "from": ["filter", "out"], "to": ["collection", "in"], "semantic": "material", "refs": ["a2"]},
+    {"id": "bypass-return", "from": ["filter", "bypass"], "to": ["reservoir", "return_in"], "semantic": "return", "refs": ["a2"],
+     "label": "Bypass", "label_at": [398, 81], "via": [[662, 90], [134, 90]]},
+    {"id": "test-mount", "from": ["filter", "test"], "to": ["sensor", "mount"], "semantic": "assembly", "refs": ["a3"]},
+    {"id": "reading", "from": ["sensor", "signal"], "to": ["monitor", "input"], "semantic": "signal", "refs": ["a3"]}
+  ]
+}
