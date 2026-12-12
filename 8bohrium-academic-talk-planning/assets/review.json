@@ -1,0 +1,333 @@
+{
+  "case_id": "sample-queue-pilot",
+  "audience": "负责决定是否扩大试点的项目评审",
+  "slide_count": 3,
+  "sources": {
+    "method": {
+      "file": "pilot.txt",
+      "locator": "比较设计，第 1–4 句"
+    },
+    "median": {
+      "file": "wait.csv",
+      "locator": "第 2 行（中位等待），原队列日和取号分流日两列，分钟"
+    },
+    "tail": {
+      "file": "wait.csv",
+      "locator": "第 3 行（第 90 百分位），原队列日和取号分流日两列，分钟"
+    },
+    "scope": {
+      "file": "pilot.txt",
+      "locator": "范围与限制，第 1–2 句"
+    }
+  },
+  "briefing": {
+    "goal": "评审能说出比较能支持的结论，并指出下一轮试点需要补哪项证据。",
+    "prior_knowledge": "了解分位数与服务点试点，关注日期混杂和推广条件。",
+    "priority": "确认相同观测窗口能控制什么，以及日间差异还剩多少无法判断。",
+    "duration_seconds": 120,
+    "qa_inside_seconds": 20,
+    "reserve_seconds": 5,
+    "decisions": [
+      {
+        "content": "观测时段和每组访客数",
+        "placement": "main",
+        "page": 1,
+        "reason": "先建立评审所需的比较基准",
+        "refs": [
+          "method"
+        ]
+      },
+      {
+        "content": "中位与尾部等待",
+        "placement": "main",
+        "page": 2,
+        "reason": "评审需要同时检查典型与长等待访客的指标",
+        "refs": [
+          "median",
+          "tail"
+        ]
+      },
+      {
+        "content": "未测的到访任务构成",
+        "placement": "notes",
+        "page": 3,
+        "reason": "留作解释日期混杂的细节",
+        "refs": [
+          "scope"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "哪些证据支持全时段推广？",
+        "answer": "记录只包含同一服务点两个下午。应增加跨日、跨时段观测并记录业务构成后再评估推广。",
+        "scope": "后半句是下一轮试点建议",
+        "pages": [
+          1,
+          3
+        ],
+        "refs": [
+          "method",
+          "scope"
+        ]
+      },
+      {
+        "question": "长等待访客的指标是否也较低？",
+        "answer": "第 90 百分位从 25 变为 21 分钟。这是两个下午的汇总比较。",
+        "scope": "每种流程仅观测一天",
+        "pages": [
+          2,
+          3
+        ],
+        "refs": [
+          "tail",
+          "scope"
+        ]
+      }
+    ]
+  },
+  "slides": [
+    {
+      "layout": 5,
+      "role": "比较设计",
+      "claim": "两个下午在同一服务点、同一时间窗口比较，流程按日期切换。",
+      "refs": [
+        "method"
+      ],
+      "notes": "把这次试点读成两次观测。地点和时段相同，第一天下午使用原队列，第二天下午改用取号分流，各记录四十人。指标从排队到开始办理。日期和流程在设计上重合，因此要把它保留在解读里。",
+      "delivery": {
+        "seconds": 31,
+        "strength": "运行记录与比较设计",
+        "scope": "单点、两日、非随机",
+        "transition": "在这个比较范围内，先看典型等待，再看长等待。"
+      },
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "同一点位、同一时段跨日比较",
+          "font": "Microsoft YaHei",
+          "pt": 31,
+          "bold": true,
+          "color": "17334A",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            1.94,
+            8.4,
+            0.7
+          ],
+          "text": "两个工作日，均观察 14:00–17:00",
+          "font": "Microsoft YaHei",
+          "pt": 26,
+          "color": "223D51",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            3.1,
+            8.4,
+            0.85
+          ],
+          "text": "原队列日与取号分流日各记录 40 位访客。",
+          "font": "Microsoft YaHei",
+          "pt": 22,
+          "color": "223D51",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            4.34,
+            8.4,
+            0.75
+          ],
+          "text": "等待时间从到达队列计至开始办理。",
+          "font": "Microsoft YaHei",
+          "pt": 22,
+          "color": "223D51",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            6.65,
+            8.4,
+            0.4
+          ],
+          "text": "来源  ·  试点记录，比较设计",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "223D51",
+          "refs": [
+            "method"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": 5,
+      "role": "比较结果",
+      "claim": "第二天的中位等待和第 90 百分位各低 4 分钟。",
+      "refs": [
+        "median",
+        "tail",
+        "method"
+      ],
+      "notes": "先看左边，中位数从十二分钟到八分钟。右边的第九十百分位从二十五到二十一分钟。两个指标各差四分钟。每个柱子总结对应日期的四十条记录。",
+      "delivery": {
+        "seconds": 35,
+        "visual_seconds": 5,
+        "strength": "两个描述性汇总指标",
+        "scope": "同一服务点的两个下午",
+        "transition": "推广前，还要问流程和日期能不能区分。"
+      },
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "中位和第 90 百分位各差 4 分钟",
+          "font": "Microsoft YaHei",
+          "pt": 31,
+          "bold": true,
+          "color": "17334A",
+          "refs": [
+            "median",
+            "tail"
+          ]
+        },
+        {
+          "kind": "chart",
+          "name": "两天的等待时间",
+          "box": [
+            0.8,
+            1.75,
+            8.4,
+            4.75
+          ],
+          "csv": "wait.csv",
+          "category": "指标",
+          "series": [
+            "原队列日",
+            "取号分流日"
+          ],
+          "number_format": "0",
+          "chart": "column",
+          "unit": "分钟",
+          "refs": [
+            "median",
+            "tail"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            6.65,
+            8.4,
+            0.4
+          ],
+          "text": "来源  ·  等待时间表，两项指标的两日汇总",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "223D51",
+          "refs": [
+            "median",
+            "tail"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": 5,
+      "role": "边界与后续",
+      "claim": "试点提供两日观察证据，推广需要覆盖更多日期和场景。",
+      "refs": [
+        "scope"
+      ],
+      "notes": "现有数据只覆盖两个下午。到访的任务类型没有记录，每种流程也只观察了一天。建议下一轮分别覆盖多个日期和时段，并记录到访任务构成。这样才能检查差异是否可重复。",
+      "delivery": {
+        "seconds": 29,
+        "strength": "现有设计的适用范围与后续建议",
+        "scope": "作者记录缺少分日重复与业务构成"
+      },
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "扩大试点前需要跨日重复",
+          "font": "Microsoft YaHei",
+          "pt": 31,
+          "bold": true,
+          "color": "17334A",
+          "refs": [
+            "scope"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            2.04,
+            8.4,
+            0.75
+          ],
+          "text": "已有证据覆盖同一服务点的两个下午。",
+          "font": "Microsoft YaHei",
+          "pt": 23,
+          "color": "223D51",
+          "refs": [
+            "scope"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            3.45,
+            8.4,
+            1.4
+          ],
+          "text": "扩大观测日期与时段，记录到访任务构成。",
+          "font": "Microsoft YaHei",
+          "pt": 23,
+          "color": "223D51",
+          "refs": [
+            "scope"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            6.65,
+            8.4,
+            0.4
+          ],
+          "text": "来源  ·  试点记录，范围与限制",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "223D51",
+          "refs": [
+            "scope"
+          ]
+        }
+      ]
+    }
+  ]
+}

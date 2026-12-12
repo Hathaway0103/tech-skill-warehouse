@@ -1,0 +1,232 @@
+{
+  "case_id": "sample-queue-pilot",
+  "audience": "未接触该项目的跨学科同学",
+  "slide_count": 2,
+  "sources": {
+    "method": {
+      "file": "pilot.txt",
+      "locator": "比较设计，第 1–4 句"
+    },
+    "median": {
+      "file": "wait.csv",
+      "locator": "第 2 行（中位等待），原队列日和取号分流日两列，分钟"
+    },
+    "tail": {
+      "file": "wait.csv",
+      "locator": "第 3 行（第 90 百分位），原队列日和取号分流日两列，分钟"
+    },
+    "scope": {
+      "file": "pilot.txt",
+      "locator": "范围与限制，第 1–2 句"
+    }
+  },
+  "briefing": {
+    "goal": "听众能复述两次观测的中位等待差值及其适用范围。",
+    "prior_knowledge": "知道排队场景，对分位数和试点设计不熟悉。",
+    "priority": "先听明白访客等待差多少，再知道观察发生在哪里。",
+    "duration_seconds": 60,
+    "reserve_seconds": 5,
+    "decisions": [
+      {
+        "content": "中位等待的两日差异",
+        "placement": "main",
+        "page": 1,
+        "reason": "直观回答听众最关心的等待问题",
+        "refs": [
+          "median"
+        ]
+      },
+      {
+        "content": "抽样时段和日期差异",
+        "placement": "main",
+        "page": 2,
+        "reason": "限定观察结论",
+        "refs": [
+          "method",
+          "scope"
+        ]
+      },
+      {
+        "content": "第 90 百分位",
+        "placement": "omit",
+        "reason": "一分钟内只需先解释一种指标",
+        "refs": [
+          "tail"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "每个访客都少等了四分钟吗？",
+        "answer": "四分钟是两组中位数的差。记录总结的是这一组访客的中间水平。",
+        "scope": "每个时段各 40 人，材料给出汇总指标",
+        "pages": [
+          1,
+          2
+        ],
+        "refs": [
+          "method",
+          "median"
+        ]
+      }
+    ]
+  },
+  "slides": [
+    {
+      "layout": 5,
+      "role": "主要结果",
+      "claim": "取号分流日的中位等待为 8 分钟，原队列日为 12 分钟。",
+      "refs": [
+        "median"
+      ],
+      "notes": "先看中间水平。把每个下午的等待时间排成一列，中位数表示中间的位置。原队列日是十二分钟，取号分流日是八分钟，两个下午相差四分钟。",
+      "delivery": {
+        "seconds": 32,
+        "visual_seconds": 4,
+        "strength": "两组汇总数值",
+        "scope": "同一服务点的两个观测下午",
+        "transition": "接着看这个差值可以用到什么范围。"
+      },
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "试点两天的中位等待相差 4 分钟",
+          "font": "Microsoft YaHei",
+          "pt": 31,
+          "bold": true,
+          "color": "17334A",
+          "refs": [
+            "median"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            2.35,
+            8.4,
+            1
+          ],
+          "text": "12 → 8 分钟",
+          "font": "Microsoft YaHei",
+          "pt": 47,
+          "color": "223D51",
+          "refs": [
+            "median"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            3.64,
+            8.4,
+            0.7
+          ],
+          "text": "原队列日 → 取号分流日",
+          "font": "Microsoft YaHei",
+          "pt": 22,
+          "color": "223D51",
+          "refs": [
+            "median"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            6.65,
+            8.4,
+            0.4
+          ],
+          "text": "来源  ·  等待时间表，中位等待行",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "223D51",
+          "refs": [
+            "median"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": 5,
+      "role": "观察边界",
+      "claim": "结果描述同一柜台两个下午的观察。",
+      "refs": [
+        "scope",
+        "method"
+      ],
+      "notes": "两个下午在同一柜台，各看四十位访客。流程换在不同日期，访客构成也没有记录。我们能报告这两天的差值，推广前还需要更多日期的数据。",
+      "delivery": {
+        "seconds": 23,
+        "strength": "单点观察比较",
+        "scope": "每种流程仅观测一天"
+      },
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "差值来自同一柜台的两个下午",
+          "font": "Microsoft YaHei",
+          "pt": 31,
+          "bold": true,
+          "color": "17334A",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            2.1,
+            8.4,
+            0.65
+          ],
+          "text": "每个下午各记录 40 位访客。",
+          "font": "Microsoft YaHei",
+          "pt": 25,
+          "color": "223D51",
+          "refs": [
+            "method"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            3.47,
+            8.4,
+            1.3
+          ],
+          "text": "每种流程只观察一天。推广前需要跨日期的重复观测。",
+          "font": "Microsoft YaHei",
+          "pt": 24,
+          "color": "223D51",
+          "refs": [
+            "scope"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.8,
+            6.65,
+            8.4,
+            0.4
+          ],
+          "text": "来源  ·  试点记录，比较设计与范围限制",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "223D51",
+          "refs": [
+            "method",
+            "scope"
+          ]
+        }
+      ]
+    }
+  ]
+}
