@@ -1,0 +1,7 @@
+Illustrative teaching model, revision 1. All labels and measurements are synthetic.
+1. The diagram distinguishes an outside compartment, a membrane band and a cytosol.
+2. Signal L outside the cell activates membrane-spanning receptor R.
+3. R activates cytosolic protein A. Protein A binds cytosolic protein B.
+4. The model proposes that B inhibits R. Draw this feedback as a hypothesis.
+5. The accompanying synthetic table reports the signal in arbitrary units at the indicated times.
+Edit request: replace display label "Protein A" with "Protein A1"; preserve all connections and positions.

@@ -1,0 +1,41 @@
+---
+name: bio-pathway-diagram
+description: 根据原始论文、图注、源表或已有图稿绘制和局部修订生物机制图与通路图，核对实体身份、相互作用方向、跨膜定位、证据强度及图例，交付可编辑 SVG、PDF/PNG 和可定位的来源记录。
+---
+
+# 生物机制与通路图绘制
+
+用于从机制材料出图、按源表补绘面板、按修订要求编辑既有图稿。文字到生物学事实的提取由调用本 Skill 的 Agent 完成。脚本接收经核对的 JSON，负责关系符号、定位检查、图例、源表绘图、局部修改和导出。
+
+## 读取实际工单
+
+在 Harbor 读取 `/input/case.json`、`/input/task.md`、附件及 `environment/resources.yaml`。保留原始 case_id、output_contract、工单所指版本、目标面板及尺寸。Skill 位于 `/skills/weekly-skill`，中间件写入 `/app/work`，交付件写入 `/app/output`。在其他环境下使用用户指定路径。
+
+figure03 以工单指定的一手生物学材料为依据。打开原论文页、图注和相应补充资料，交叉核对面板字母、物种、细胞类型、组织与条件。PDF 可先取带布局的文本，再渲染目标页核对上下标、端点和空间关系。任务要求的数据图先查实际源表、工作表、列名、单位和缺失定义。记录各项证据的文件名、版本或哈希及定位。若只提供图像，标明读图精度与受限项。
+
+在当前运行环境先执行 `python /skills/weekly-skill/scripts/selftest.py` 验证实际渲染器、中文、DPI 和源表映射。按环境可用权限补齐依赖；PyMuPDF 1.24+ 可通过 wheel 提供 PDF 渲染、字符核查和 PNG 栅格化。示例测试失败时按运行手册定位原因，并继续保存可完成的原案图稿。
+
+## 从材料生成图稿
+
+1. 为每个实体建立独立 ID，记录显示名、实体类别、物种、来源、区室与状态；有依据时记录标准标识和别名。区分同名基因与蛋白、游离组分与复合物、同一实体在不同区室或修饰前后的实例。只有材料支持时才合并实体。
+2. 将每条机制陈述拆为两端、作用、方向、适用条件和证据。结合或相关性用无向连接，抑制用 T 端。修饰动作与后续功能作用分别取证。对明确提出的假说，保留原作用端点，附加虚线。原文未给方向且不能确定为无向关系时，把两端和缺失信息写入 uncertainties。相互矛盾的结果按条件分面或保留双侧来源。
+3. 按原图或生物定位设定区室、膜带和节点坐标。跨膜受体横跨膜带；转运分别画出起止区室内的实体实例；反馈边沿外侧设置折点。对并行支路、复合物成员与多底物反应分别保留分支、包含或过程节点。证据未限定空间位置时使用无区室布局。
+4. 以 [示例规格](assets/example.json) 为起点，按[通路字段](references/pathway.md)填写真实案例。用下列命令生成图稿和对象证据。复核警告、图例与源材料。按数值改变节点颜色、大小或边宽时，使用 encodings 绑定实际表行。多底物反应使用 process、substrate、product 与 catalyze。通路之外的表格和自定义图元见[图稿规格](references/figure-model.md)。对于程序未覆盖的图型，用可用的原生绘图程序输出可编辑文件并记录图元到源行列的映射。标签、数据和色标须可重绘。
+5. 有原图且要求局部编辑时，先运行 inspect，按原对象 ID 或子元素路径制作补丁，另存修订版并生成 changes.json。保持未涉及的图层和对象，逐项比较修改前后内容及渲染。原生 Office、draw.io 等源文件按原格式修订，同时输出真实预览。只有位图时可保留底图加独立矢量层，说明可编辑范围。
+
+以下命令在 Skill 根目录执行，路径按工单替换。示例可直接运行。
+
+```sh
+python scripts/figure.py pathway assets/example.json demo/pathway.svg --record demo/evidence.json
+python scripts/figure.py inspect demo/pathway.svg
+python scripts/figure.py edit demo/pathway.svg assets/example-edit.json demo/revised.svg --record demo/changes.json
+python scripts/figure.py export demo/revised.svg demo/revised --formats pdf,png --dpi 300
+```
+
+## 交付与复核
+
+打开导出的 PDF/PNG，与原始材料逐项对读名称、端点、方向、膜定位、图例、单位与数据点。确认修改标签后可以重导出。核对画布边界、实际像素及 DPI、字体代用或嵌入、最小线宽与工单目标。检查回执中 errors、warnings 和 notes，修正问题后重跑。字体嵌入有硬性要求时使用 --require-embedded-fonts。
+
+将原始 case_id、全部 output_contract 字段、输入版本、实际文件路径、来源索引、修改与导出记录写入 /app/output/result.json。状态与键名服从案例原约定。区分材料缺失、证据无法判定和工具失败，记录受影响对象及已经完成的部分。有实物即可先保存，再补充其余交付件。运行 `python scripts/figure.py check-result /input/case.json /app/output/result.json`，对不能自动检查的科学语义和契约字段人工式逐项对照。真实对照增益由平台测定。
+
+版本 1.1.1。依赖、安装、示意输出和故障定位见[运行手册](references/runtime.md)。
