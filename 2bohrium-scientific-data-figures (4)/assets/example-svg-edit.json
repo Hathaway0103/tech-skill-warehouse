@@ -1,0 +1,8 @@
+{
+  "edits": [
+    {"id": "response-x-label", "child": [0], "field": "text", "value": "Dwell duration",
+     "reason": "按示例编辑委托统一横轴术语",
+     "source": "example.json panels[1].x=dwell；示例编辑委托指定用词 Dwell duration"}
+  ],
+  "export": {"dpi": 300}
+}
