@@ -1,0 +1,318 @@
+{
+  "title": "Synthetic compartment measurements",
+  "version": "synthetic-1",
+  "view": [
+    1200,
+    640
+  ],
+  "width_mm": 240,
+  "sources": {
+    "model": {
+      "file": "membrane-source.txt",
+      "locator": "M1"
+    },
+    "comparison": {
+      "file": "membrane-source.txt",
+      "locator": "R1"
+    },
+    "scan_note": {
+      "file": "membrane-source.txt",
+      "locator": "R2"
+    },
+    "summary": {
+      "file": "summary.csv",
+      "locator": "rows 2–3; site and five reported statistics, points"
+    },
+    "scan": {
+      "file": "scan.csv",
+      "locator": "rows 2–7, time/site/reading"
+    }
+  },
+  "story": {
+    "question": {
+      "label": "How does signal vary across a model membrane?",
+      "x": 40,
+      "y": 82,
+      "size": 34,
+      "refs": [
+        "model",
+        "comparison"
+      ],
+      "objects": [
+        "compartment",
+        "summary-plot"
+      ]
+    },
+    "method": {
+      "label": "Trace the two locations",
+      "x": 40,
+      "y": 163,
+      "size": 22,
+      "refs": [
+        "model"
+      ],
+      "objects": [
+        "trace",
+        "indicator"
+      ]
+    },
+    "result": {
+      "label": "Reported signal distribution",
+      "x": 398,
+      "y": 163,
+      "size": 22,
+      "objects": [
+        "summary-plot"
+      ],
+      "refs": [
+        "summary",
+        "comparison"
+      ]
+    },
+    "conclusion": {
+      "label": "The inner median was higher (22 vs 5 a.u.). The late outer reading is missing.",
+      "size": 24,
+      "x": 40,
+      "y": 585,
+      "refs": [
+        "summary",
+        "scan"
+      ],
+      "objects": [
+        "summary-plot",
+        "scan-map"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "id": "compartment",
+      "label": "Compartment",
+      "shape": "membrane",
+      "x": 145,
+      "y": 260,
+      "w": 206,
+      "h": 162,
+      "fill": "#EEF6F2",
+      "stroke": "#477C72",
+      "refs": [
+        "model"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "indicator",
+      "label": "",
+      "x": 275,
+      "y": 237,
+      "w": 32,
+      "h": 54,
+      "count": 3,
+      "transmembrane": true,
+      "membrane": "compartment",
+      "radius": 5,
+      "stroke": "#996231",
+      "fill": "#F5C686",
+      "refs": [
+        "model"
+      ]
+    },
+    {
+      "id": "outside",
+      "label": "Outer",
+      "x": 41,
+      "y": 337,
+      "w": 68,
+      "h": 40,
+      "refs": [
+        "model"
+      ]
+    },
+    {
+      "id": "inside",
+      "label": "Inner",
+      "x": 204,
+      "y": 337,
+      "w": 66,
+      "h": 40,
+      "parent": "compartment",
+      "refs": [
+        "model"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "trace",
+      "from": "outside",
+      "to": "inside",
+      "kind": "flow",
+      "crosses": [
+        "compartment"
+      ],
+      "refs": [
+        "model"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "synthetic",
+      "x": 40,
+      "y": 34,
+      "label": "SYNTHETIC EXAMPLE    /    COMPARTMENT READOUTS",
+      "size": 15,
+      "decorative": true
+    },
+    {
+      "id": "ind-label",
+      "x": 231,
+      "y": 225,
+      "label": "3 indicator copies",
+      "size": 15,
+      "refs": [
+        "model"
+      ]
+    },
+    {
+      "id": "map-title",
+      "x": 823,
+      "y": 163,
+      "label": "Readout over time",
+      "size": 22,
+      "bold": true,
+      "refs": [
+        "scan"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "x": 40,
+      "y": 548,
+      "label": "OBSERVATION",
+      "size": 14,
+      "decorative": true
+    }
+  ],
+  "geometry": [
+    {
+      "id": "head-rule",
+      "tag": "line",
+      "attrs": {
+        "x1": 40,
+        "x2": 1160,
+        "y1": 113,
+        "y2": 113
+      },
+      "stroke": "#CCD6D6",
+      "decorative": true
+    },
+    {
+      "id": "foot-band",
+      "tag": "rect",
+      "layer": "regions",
+      "attrs": {
+        "x": 0,
+        "y": 516,
+        "width": 1200,
+        "height": 124
+      },
+      "fill": "#EAF3F0",
+      "stroke": "none",
+      "decorative": true
+    }
+  ],
+  "charts": [
+    {
+      "id": "summary-plot",
+      "kind": "box",
+      "x": 473,
+      "y": 216,
+      "w": 232,
+      "h": 190,
+      "x_label": "Location",
+      "y_label": "Signal (a.u., log scale)",
+      "x_column": "site",
+      "file": "summary.csv",
+      "statistics": {
+        "whislo": "low",
+        "q1": "q1",
+        "med": "median",
+        "q3": "q3",
+        "whishi": "high"
+      },
+      "box_meaning": "Box: quartiles; whiskers: reported limits",
+      "outliers_column": "points",
+      "categories": [
+        "Outer",
+        "Inner"
+      ],
+      "scale": "log",
+      "y_domain": [
+        1,
+        200
+      ],
+      "y_ticks": [
+        1,
+        10,
+        100
+      ],
+      "legend_at": [
+        445,
+        483
+      ],
+      "annotations": [
+        {
+          "id": "site-comparison",
+          "source": "comparison",
+          "text": "p = 0.03",
+          "bracket": [
+            "Outer",
+            "Inner",
+            115,
+            22
+          ]
+        }
+      ],
+      "refs": [
+        "summary",
+        "comparison"
+      ]
+    },
+    {
+      "id": "scan-map",
+      "kind": "heatmap",
+      "x": 872,
+      "y": 248,
+      "w": 171,
+      "h": 135,
+      "file": "scan.csv",
+      "x_column": "time",
+      "y_column": "site",
+      "value_column": "reading",
+      "missing": "gap",
+      "value_label": "Signal (a.u.)",
+      "value_limits": [
+        0,
+        40
+      ],
+      "x_label": "Time point",
+      "y_label": "Location",
+      "y_label_offset": 58,
+      "categories": [
+        "Early",
+        "Middle",
+        "Late"
+      ],
+      "row_categories": [
+        "Inner",
+        "Outer"
+      ],
+      "refs": [
+        "scan",
+        "scan_note"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Synthetic example, for interface testing. All geometry, readings and comparisons are fictional.
+M1. A membrane surrounds a model compartment. Three copies of an indicator span its upper boundary. The arrow represents a reported inward trace crossing the left boundary, independently of the indicators. Relative positions are schematic.
+R1. Across the two locations the inner median is higher. The supplied summaries give the quartiles and whiskers as reported; outliers are separately reported. The comparison in the mock report is p = 0.03.
+R2. A second readout summarizes a two-position, three-time-point scan in arbitrary units. The final outer measurement is unavailable. These observations do not establish a transport mechanism.

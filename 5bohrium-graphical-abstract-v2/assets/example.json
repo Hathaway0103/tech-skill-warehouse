@@ -1,0 +1,274 @@
+{
+  "title": "Light distribution with a diffuser",
+  "version": "synthetic-1",
+  "view": [
+    1000,
+    560
+  ],
+  "width_mm": 200,
+  "font": "sans-serif",
+  "sources": {
+    "setup": {
+      "file": "example-source.txt",
+      "locator": "Q1 and M1"
+    },
+    "readings": {
+      "file": "example.csv",
+      "locator": "rows 2–6, all columns"
+    },
+    "finding": {
+      "file": "example-source.txt",
+      "locator": "R1, scope of observation"
+    }
+  },
+  "story": {
+    "question": {
+      "label": "How does a diffuser change the light profile?",
+      "refs": [
+        "setup"
+      ]
+    },
+    "method": {
+      "label": "Scan across the screen",
+      "objects": [
+        "source",
+        "diffuser",
+        "screen",
+        "beam"
+      ],
+      "refs": [
+        "setup"
+      ]
+    },
+    "result": {
+      "label": "Measured illuminance",
+      "objects": [
+        "profile"
+      ],
+      "refs": [
+        "readings"
+      ]
+    },
+    "conclusion": {
+      "label": "With the diffuser, the centre was dimmer and both outer points brighter.",
+      "refs": [
+        "finding",
+        "readings"
+      ],
+      "objects": [
+        "profile"
+      ],
+      "size": 23
+    }
+  },
+  "geometry": [
+    {
+      "id": "header-rule",
+      "tag": "line",
+      "attrs": {
+        "x1": 45,
+        "y1": 99,
+        "x2": 950,
+        "y2": 99
+      },
+      "stroke": "#C2CCD5",
+      "decorative": true
+    },
+    {
+      "id": "divider",
+      "tag": "line",
+      "attrs": {
+        "x1": 490,
+        "y1": 130,
+        "x2": 490,
+        "y2": 420
+      },
+      "stroke": "#CDD6D6",
+      "decorative": true
+    },
+    {
+      "id": "summary-band",
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 446,
+        "width": 1000,
+        "height": 114
+      },
+      "fill": "#E9F3F0",
+      "stroke": "none",
+      "layer": "regions",
+      "decorative": true
+    },
+    {
+      "id": "beam",
+      "tag": "polygon",
+      "attrs": {
+        "points": "116,278 219,258 430,216 430,344 219,302"
+      },
+      "fill": "#F9E8BE",
+      "stroke": "none",
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "source",
+      "tag": "path",
+      "attrs": {
+        "d": "M58 256 H95 L116 267 V289 L95 300 H58 Z"
+      },
+      "fill": "#3A5666",
+      "stroke": "#263F4D",
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "diffuser",
+      "tag": "rect",
+      "attrs": {
+        "x": 215,
+        "y": 224,
+        "width": 12,
+        "height": 108,
+        "rx": 3
+      },
+      "fill": "#A8CEC9",
+      "stroke": "#487D78",
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "screen",
+      "tag": "rect",
+      "attrs": {
+        "x": 430,
+        "y": 204,
+        "width": 9,
+        "height": 150
+      },
+      "fill": "#CBD7E1",
+      "stroke": "#587087",
+      "refs": [
+        "setup"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "example",
+      "label": "OPTICS   /   SYNTHETIC EXAMPLE",
+      "x": 45,
+      "y": 28,
+      "size": 14,
+      "decorative": true
+    },
+    {
+      "id": "source-name",
+      "label": "LED",
+      "x": 62,
+      "y": 382,
+      "size": 18,
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "diffuser-name",
+      "label": "Diffuser",
+      "x": 190,
+      "y": 382,
+      "size": 18,
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "screen-name",
+      "label": "Screen",
+      "x": 407,
+      "y": 382,
+      "size": 18,
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "condition",
+      "label": "Repeat the scan with the diffuser removed.",
+      "x": 45,
+      "y": 417,
+      "size": 17,
+      "refs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "summary-label",
+      "label": "OBSERVATION",
+      "x": 45,
+      "y": 478,
+      "size": 14,
+      "decorative": true
+    }
+  ],
+  "charts": [
+    {
+      "id": "profile",
+      "kind": "line",
+      "file": "example.csv",
+      "x": 599,
+      "y": 217,
+      "w": 319,
+      "h": 143,
+      "x_column": "position_mm",
+      "x_label": "Screen position (mm)",
+      "y_label": "Illuminance (lx)",
+      "x_ticks": [
+        -20,
+        -10,
+        0,
+        10,
+        20
+      ],
+      "y_domain": [
+        0,
+        100
+      ],
+      "y_ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "legend_at": [
+        680,
+        173
+      ],
+      "legend_step": 19,
+      "refs": [
+        "readings"
+      ],
+      "series": [
+        {
+          "id": "bare",
+          "label": "Bare source",
+          "column": "bare_lx",
+          "color": "#426399",
+          "marker": "square"
+        },
+        {
+          "id": "diffused",
+          "label": "With diffuser",
+          "column": "diffuser_lx",
+          "color": "#B85830",
+          "marker": "circle",
+          "dash": "6 3"
+        }
+      ]
+    }
+  ]
+}

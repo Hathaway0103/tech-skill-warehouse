@@ -1,0 +1,22 @@
+{
+  "version": "synthetic-2",
+  "sources": {
+    "edit": {
+      "file": "example-source.txt",
+      "locator": "E1"
+    }
+  },
+  "operations": [
+    {
+      "id": "source-name",
+      "path": [
+        0
+      ],
+      "op": "set_text",
+      "value": "LED source",
+      "refs": [
+        "edit"
+      ]
+    }
+  ]
+}

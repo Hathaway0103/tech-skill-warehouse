@@ -1,0 +1,5 @@
+Synthetic illustration for interface testing. All measurements are fictional.
+Q1. How does adding a diffuser change illuminance along a line across a screen?
+M1. Light from an LED passes through a removable diffuser and reaches a screen. Scan five lateral positions with the diffuser in place and with it removed. The sketch is not to scale.
+R1. In this scan, adding the diffuser reduced the centre reading and increased both outermost readings. The data describe this scan only.
+E1. For revision 2 change the diagram label LED to LED source.
