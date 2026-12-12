@@ -1,0 +1,4 @@
+interface:
+  display_name: "第 9 题 · 学术 PPT 模板与格式适配"
+  short_description: "将学术汇报整册迁入指定模板，保留可编辑图表、逐页证据和渲染记录。"
+  default_prompt: "使用 $9bohrium-ppt-template-adaptation 按目标模板迁移这份学术汇报，并交付可编辑 PPTX、PDF 及逐页证据。"
