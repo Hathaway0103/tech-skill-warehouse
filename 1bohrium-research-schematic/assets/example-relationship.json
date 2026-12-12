@@ -1,0 +1,26 @@
+{
+  "title": "Synthetic regulatory relationship schematic",
+  "version": "synthetic-example-1",
+  "view": [800, 390],
+  "sources": {
+    "activate": {"file": "references/biological-evidence.md", "locator": "合成示例，首段，A 促进 B"},
+    "inhibit": {"file": "references/biological-evidence.md", "locator": "合成示例，首段，C 抑制 B"}
+  },
+  "nodes": [
+    {"id": "factor-a", "label": "Factor A", "x": 70, "y": 102, "w": 170, "h": 58, "refs": ["activate"]},
+    {"id": "factor-c", "label": "Factor C", "x": 70, "y": 244, "w": 170, "h": 58, "fill": "#F5ECE8", "refs": ["inhibit"]},
+    {"id": "readout-b", "label": "Readout B", "x": 550, "y": 102, "w": 175, "h": 200, "fill": "#EAF3EC", "refs": ["activate", "inhibit"]}
+  ],
+  "edges": [
+    {"id": "a-to-b", "from": "factor-a", "to": "readout-b", "kind": "activate", "label": "Promotes",
+     "start": [240, 131], "end": [550, 131], "refs": ["activate"]},
+    {"id": "c-to-b", "from": "factor-c", "to": "readout-b", "kind": "inhibit", "label": "Inhibits",
+     "start": [240, 273], "end": [550, 273], "refs": ["inhibit"]}
+  ],
+  "labels": [
+    {"id": "example-label", "label": "Synthetic regulatory relationships", "x": 70, "y": 54,
+     "bold": true, "size": 22, "decorative": true},
+    {"id": "condition-label", "label": "Both relationships refer to the same synthetic example condition.",
+     "x": 70, "y": 348, "size": 14, "refs": ["activate", "inhibit"]}
+  ]
+}

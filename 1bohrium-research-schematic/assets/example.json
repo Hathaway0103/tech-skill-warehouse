@@ -1,0 +1,48 @@
+{
+  "title": "Cartridge workflow and pressure drop",
+  "version": "example-1",
+  "view": [1080, 630],
+  "width_mm": 180,
+  "font": "sans-serif",
+  "sources": {
+    "flow": {"file": "example-source.txt", "locator": "Workflow paragraph, lines 3–4"},
+    "pressure": {"file": "example-source.txt", "locator": "Data paragraph, lines 6–8"},
+    "table": {"file": "example.csv", "locator": "lines 2–6, columns Time_min, Run_A_kPa, Run_B_kPa"}
+  },
+  "regions": [
+    {"id": "cartridge", "label": "Cartridge", "x": 385, "y": 72, "w": 240, "h": 130,
+     "fill": "#F5F8FB", "dash": true, "refs": ["flow"]}
+  ],
+  "nodes": [
+    {"id": "feed", "label": "Feed", "x": 100, "y": 118, "w": 162, "h": 58,
+     "fill": "#E8F3F7", "refs": ["flow"]},
+    {"id": "filter", "label": "Filter", "parent": "cartridge", "x": 418, "y": 118, "w": 172, "h": 58,
+     "fill": "#E1F0E9", "refs": ["flow"]},
+    {"id": "vessel", "label": "Collection vessel", "x": 754, "y": 118, "w": 200, "h": 58,
+     "fill": "#E8F3F7", "refs": ["flow"]}
+  ],
+  "edges": [
+    {"id": "feed-filter", "from": "feed", "to": "filter", "kind": "flow", "label": "Feed flow", "refs": ["flow"]},
+    {"id": "filter-vessel", "from": "filter", "to": "vessel", "kind": "flow", "label": "Outlet flow", "refs": ["flow"]}
+  ],
+  "labels": [
+    {"id": "panel-a", "label": "A   Cartridge workflow", "x": 46, "y": 47, "size": 21, "bold": true, "decorative": true},
+    {"id": "panel-b", "label": "B   Pressure drop over time", "x": 46, "y": 270, "size": 21, "bold": true, "refs": ["pressure"]},
+    {"id": "example-note", "label": "Synthetic example. Run B has no measurement at 10 min.",
+     "x": 46, "y": 593, "size": 13, "refs": ["pressure", "table"]}
+  ],
+  "charts": [
+    {
+      "id": "pressure-chart", "kind": "line", "x_kind": "numeric", "file": "example.csv",
+      "x": 120, "y": 300, "w": 714, "h": 214,
+      "x_column": "Time_min", "x_label": "Time (min)", "y_label": "Pressure drop (kPa)",
+      "x_domain": [-0.6, 20.6], "x_ticks": [0, 5, 10, 15, 20],
+      "y_domain": [3, 9], "y_ticks": [3, 4, 5, 6, 7, 8, 9],
+      "missing": "gap", "legend_at": [877, 322], "refs": ["pressure", "table"],
+      "series": [
+        {"id": "run_a", "label": "Run A", "column": "Run_A_kPa"},
+        {"id": "run_b", "label": "Run B", "column": "Run_B_kPa", "dash": "7 4"}
+      ]
+    }
+  ]
+}
