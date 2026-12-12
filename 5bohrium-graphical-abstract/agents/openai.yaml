@@ -1,0 +1,4 @@
+interface:
+  display_name: "5 · 可编辑科研图形摘要"
+  short_description: "根据科研材料绘制单页图形摘要，保留可编辑图层、逐项证据与导出记录"
+  default_prompt: "使用 $5bohrium-graphical-abstract 根据所附材料制作可编辑的单页科研图形摘要，并导出 PDF、PNG 和来源记录。"

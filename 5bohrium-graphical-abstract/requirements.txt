@@ -1,0 +1,3 @@
+# PyPI runtime for PDF/PNG export, PDF inspection and raster conversion.
+PyMuPDF>=1.25,<2
+Pillow>=10,<13
