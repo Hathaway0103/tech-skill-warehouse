@@ -1,0 +1,34 @@
+{
+  "lab": {
+    "label": "组会",
+    "goal": "听众能指出当前方法或进度的瓶颈，并说明下一步如何判定进展。",
+    "sequence": ["本阶段任务", "方法争议与比较", "当前结果", "下一步和判断标准"],
+    "weights": [15, 35, 35, 15],
+    "terminology": "保留组内熟悉的术语，解释本次新指标、对照与关键参数。",
+    "questions": ["data", "controls", "robustness"]
+  },
+  "defense": {
+    "label": "答辩",
+    "goal": "评委能复述主要贡献、最能支撑贡献的比较以及结论的适用边界。",
+    "sequence": ["问题与贡献", "方法和基准", "主要结果", "适用边界"],
+    "weights": [20, 25, 40, 15],
+    "terminology": "用评委熟悉的学科语言界定创新，对关键术语同时给出操作定义。",
+    "questions": ["mechanism", "controls", "scope"]
+  },
+  "review": {
+    "label": "项目评审",
+    "goal": "评审能指出证据支持哪项决策，以及下一阶段要补齐什么证据。",
+    "sequence": ["比较设计与决策目标", "关键证据", "风险与推广条件"],
+    "weights": [33, 37, 30],
+    "terminology": "保留影响决策的指标，先交代比较基准、样本和观测窗口。",
+    "questions": ["controls", "robustness", "scope"]
+  },
+  "cross-field": {
+    "label": "跨学科",
+    "goal": "听众能用自己的话复述主要发现及它成立的条件。",
+    "sequence": ["直观主要结果", "结果如何理解及适用范围"],
+    "weights": [58, 42],
+    "terminology": "借助熟悉情境定义一个核心指标，展开首次出现的必要缩写。",
+    "questions": ["data", "scope"]
+  }
+}
