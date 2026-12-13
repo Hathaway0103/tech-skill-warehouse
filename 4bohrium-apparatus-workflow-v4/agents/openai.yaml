@@ -1,0 +1,4 @@
+interface:
+  display_name: "实验装置图与技术路线图"
+  short_description: "从实验材料绘制可复核、可编辑的实验装置图与技术路线图"
+  default_prompt: "使用 $4bohrium-apparatus-workflow，根据我提供的装置说明和研究方案绘图，交付可编辑源图、PDF、PNG 和来源记录。"

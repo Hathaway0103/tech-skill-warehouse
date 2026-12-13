@@ -1,0 +1,272 @@
+{
+  "title": "EGFR-RAS-MAPK signalling with negative feedback",
+  "version": "pathway-demo-2",
+  "view": [
+    1160,
+    500
+  ],
+  "width_mm": 190,
+  "height_mm": 81.8966,
+  "font": "sans-serif",
+  "sources": {
+    "egf_egfr": {
+      "file": "demo-pathway-source.txt",
+      "locator": "line 3"
+    },
+    "ras_cycle": {
+      "file": "demo-pathway-source.txt",
+      "locator": "line 4"
+    },
+    "mapk_cascade": {
+      "file": "demo-pathway-source.txt",
+      "locator": "line 5"
+    },
+    "feedback": {
+      "file": "demo-pathway-source.txt",
+      "locator": "line 6"
+    }
+  },
+  "regions": [
+    {
+      "id": "membrane",
+      "x": 40,
+      "y": 132,
+      "w": 1100,
+      "h": 26,
+      "fill": "#E7EDF3",
+      "radius": 13,
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "cytosol",
+      "label": "Cytosol",
+      "x": 40,
+      "y": 210,
+      "w": 1100,
+      "h": 150,
+      "fill": "#F7FAFC",
+      "dash": true,
+      "refs": [
+        "mapk_cascade"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "egf",
+      "label": "EGF",
+      "x": 270,
+      "y": 36,
+      "w": 120,
+      "h": 44,
+      "fill": "#EAF2F8",
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "egfr",
+      "label": "EGFR",
+      "x": 250,
+      "y": 126,
+      "w": 160,
+      "h": 46,
+      "fill": "#DCE9F5",
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "ras",
+      "label": "RAS-GDP",
+      "parent": "cytosol",
+      "x": 50,
+      "y": 258,
+      "w": 128,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "rasgtp",
+      "label": "RAS-GTP",
+      "parent": "cytosol",
+      "x": 288,
+      "y": 258,
+      "w": 128,
+      "h": 50,
+      "fill": "#E1F0E9",
+      "refs": [
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "raf",
+      "label": "RAF",
+      "parent": "cytosol",
+      "x": 526,
+      "y": 258,
+      "w": 128,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "mek",
+      "label": "MEK",
+      "parent": "cytosol",
+      "x": 764,
+      "y": 258,
+      "w": 128,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "erk",
+      "label": "ERK",
+      "parent": "cytosol",
+      "x": 1002,
+      "y": 258,
+      "w": 128,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "egf-egfr",
+      "from": "egf",
+      "to": "egfr",
+      "kind": "activate",
+      "label": "binding",
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "egfr-ras",
+      "from": "egfr",
+      "to": "ras",
+      "kind": "activate",
+      "label": "SOS",
+      "via": [
+        [
+          330,
+          195
+        ],
+        [
+          114,
+          195
+        ]
+      ],
+      "refs": [
+        "egf_egfr",
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "ras-rasgtp",
+      "from": "ras",
+      "to": "rasgtp",
+      "kind": "reversible",
+      "label": "GEF / GAP",
+      "refs": [
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "rasgtp-raf",
+      "from": "rasgtp",
+      "to": "raf",
+      "kind": "activate",
+      "label": "recruitment",
+      "refs": [
+        "ras_cycle",
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "raf-mek",
+      "from": "raf",
+      "to": "mek",
+      "kind": "activate",
+      "label": "phosphorylation",
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "mek-erk",
+      "from": "mek",
+      "to": "erk",
+      "kind": "activate",
+      "label": "phosphorylation",
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "erk-ras",
+      "from": "erk",
+      "to": "ras",
+      "kind": "inhibit",
+      "label": "negative feedback",
+      "via": [
+        [
+          1066,
+          400
+        ],
+        [
+          114,
+          400
+        ]
+      ],
+      "refs": [
+        "feedback"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "panel-a",
+      "label": "EGFR-RAS-MAPK cascade",
+      "x": 40,
+      "y": 30,
+      "size": 22,
+      "bold": true,
+      "decorative": true
+    },
+    {
+      "id": "membrane-name",
+      "label": "Plasma membrane",
+      "x": 42,
+      "y": 124,
+      "size": 13,
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "demo-note",
+      "label": "Synthetic example. activate ends in an arrowhead, inhibit in a T-bar, reversible is open at both ends.",
+      "x": 40,
+      "y": 470,
+      "size": 13,
+      "refs": [
+        "mapk_cascade"
+      ]
+    }
+  ]
+}

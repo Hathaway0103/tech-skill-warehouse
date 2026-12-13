@@ -1,0 +1,11 @@
+SYNTHETIC INPUT — benign water-loop bench model for demonstrating this Skill.
+
+[Apparatus]
+A1. The reservoir outlet on the right feeds the circulation pump via its left inlet. The pump's right discharge feeds the filter's left inlet.
+A2. The filter's right outlet discharges to the collection vessel's left inlet. Its upper bypass connects back to the reservoir's upper return inlet.
+A3. A pressure sensor mounts at the filter's lower test port. Its right signal jack sends readings to the monitor's left input.
+
+[Research workflow]
+R1. Step 1 prepares the water-loop bench and passes the checklist to two parallel tests.
+R2. Step 2a verifies calibration. Step 2b measures repeatability. The two tests report separately to Step 3.
+R3. Step 3 checks test acceptance. If calibration fails, return to Step 2a. On acceptance, Step 4 archives the logs.
