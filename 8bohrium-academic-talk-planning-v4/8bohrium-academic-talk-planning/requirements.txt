@@ -1,0 +1,9 @@
+# 必需：写入 PPTX，并读回产物做页面内容核对
+python-pptx>=1.0.2,<1.1
+
+# 可选：PDF 内裁切插图、逐页光栅化、PDF 文字与字体核对。
+# 缺失时自动降级为 poppler 或「只出 PDF 不出 PNG」，详见 references/run.md。
+# PyMuPDF>=1.24.3,<2
+
+# 可选：按案例原始 JSON Schema 校验 result.json。缺失时使用包内自带检查器。
+# jsonschema[format-nongpl]>=4.22,<5
