@@ -1,0 +1,10 @@
+{
+  "source_row": 3,
+  "mark_id": "yield-s1-r3",
+  "column": "yield",
+  "value": 55,
+  "interval": [51, 60],
+  "reverse_key": "3:2",
+  "page_mm": [85, 60],
+  "dpi": 150
+}

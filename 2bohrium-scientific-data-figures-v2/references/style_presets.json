@@ -1,0 +1,5 @@
+{
+  "journal-single": {"size_mm": [85, 60], "columns": 1, "style": {"font_size": 7.5, "tick_size": 6.5, "line_width": 0.9, "spine_width": 0.6, "marker_size": 3.5}},
+  "journal-double": {"size_mm": [170, 90], "columns": 2, "style": {"font_size": 8, "tick_size": 7, "line_width": 1, "spine_width": 0.7, "marker_size": 4}},
+  "slide": {"size_mm": [200, 112], "columns": 1, "style": {"font_size": 12, "label_size": 13, "tick_size": 11, "line_width": 1.6}}
+}

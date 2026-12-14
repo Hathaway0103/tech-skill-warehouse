@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研数据图表生成与编辑"
+  short_description: "Create and audit editable scientific figures"
+  default_prompt: "使用 $bohrium-scientific-data-figures 从原始数据生成可编辑科研图表，并校验图元、单位和导出。"

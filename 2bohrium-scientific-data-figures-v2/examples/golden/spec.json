@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "style": {"preset": "journal-single"},
+  "export": {"preset": "preview"},
+  "sources": {"synthetic": {"path": "values.csv", "version": "synthetic-v1"}},
+  "panels": [{
+    "id": "yield", "kind": "bar", "source": "synthetic", "x": "condition", "y": "yield",
+    "x_axis": {"label": "Condition"},
+    "y_axis": {"label": "Yield", "unit": "%", "limits": [0, 100]},
+    "error": {"mode": "bounds", "low": "low", "high": "high", "meaning": "Supplied 95% CI"}
+  }]
+}

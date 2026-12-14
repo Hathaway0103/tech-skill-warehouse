@@ -1,0 +1,6 @@
+{
+  "preview": {"export": {"dpi": 150, "transparent": false, "tiff": false}},
+  "print": {"export": {"dpi": 300, "transparent": false, "tiff": true}},
+  "line-art": {"export": {"dpi": 600, "transparent": false, "tiff": true}},
+  "transparent": {"export": {"dpi": 300, "transparent": true, "tiff": false}}
+}
