@@ -1,0 +1,1059 @@
+{
+  "case_id": "demo-template-12",
+  "template": "template-example.json",
+  "audience": "项目组内部评审",
+  "duration_minutes": 12,
+  "slide_count": 12,
+  "sources": {
+    "method": {
+      "file": "bench.txt",
+      "locator": "方法，转速、测量条件与单位"
+    },
+    "data": {
+      "file": "readings.csv",
+      "locator": "表 1，A–C 三行，原底座与加橡胶垫两列"
+    },
+    "scope": {
+      "file": "bench.txt",
+      "locator": "适用范围"
+    }
+  },
+  "slides": [
+    {
+      "layout": 5,
+      "role": "封面",
+      "claim": "本报告回答橡胶垫是否降低同一风机底座在 1200 r/min 下的振动读数。",
+      "refs": [
+        "method",
+        "data"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "橡胶垫对风机底座振动的影响",
+          "font": "Microsoft YaHei",
+          "pt": 34,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.1,
+            11.9,
+            0.8
+          ],
+          "text": "同一台风机  ·  同一转速  ·  三个固定测点",
+          "font": "Microsoft YaHei",
+          "pt": 22,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            4.0,
+            11.9,
+            0.6
+          ],
+          "text": "合成台架记录  /  12 页模板建稿示例",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "color": "455C68"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，方法与表 1",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method",
+            "data"
+          ]
+        }
+      ],
+      "notes": "我们记录了同一台桌面风机在加垫前后的振动。三个测点的读数都降低了。下面先说明怎样配对，再看这次记录能回答哪些问题。"
+    },
+    {
+      "layout": 5,
+      "role": "问题与目标",
+      "claim": "比较同一转速下各测点的前后读数，检查变化方向是否一致。",
+      "refs": [
+        "method",
+        "scope"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "三个测点的读数会朝同一方向变化吗？",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "要回答的问题",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.2
+          ],
+          "text": "记录只覆盖一台风机。我们可以逐点比较加垫前后的加速度有效值。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.6,
+            11.9,
+            1.4
+          ],
+          "text": "每处只有一对读数。即使三个位置的变化方向一致，也要靠重复运行来判断结果能否重现。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，适用范围",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method",
+            "scope"
+          ]
+        }
+      ],
+      "notes": "先说清问题边界：只看读数差异，不评价隔振方案好坏。强调转速固定，避免把差异归因于工况变化。"
+    },
+    {
+      "layout": 5,
+      "role": "台架与测点",
+      "claim": "实验在某台风机上进行，转速固定在 1200 r/min。",
+      "refs": [
+        "method"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "两次测量使用同一台风机和仪表",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "装置",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.0
+          ],
+          "text": "试验在一台桌面风机上进行。加垫前后均使用同一台仪表。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.3,
+            11.9,
+            1.2
+          ],
+          "text": "风机转速保持在 1200 r/min。仪表记录加速度有效值，单位为 m/s²。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，方法，第 1–2 句",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method"
+          ]
+        }
+      ],
+      "notes": "风机保持在 1200 r/min，前后使用同一台仪表。先固定比较条件，再看三个位置分别记录了什么。"
+    },
+    {
+      "layout": 5,
+      "role": "测点标识",
+      "claim": "记录以 A、B、C 标记三个固定测点。",
+      "refs": [
+        "method",
+        "data"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "A、B、C 标记三个固定测点",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "三个固定位置",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.4
+          ],
+          "text": "台架记录用字母标记测点，未给出它们在底座上的具体坐标。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.7,
+            11.9,
+            1.2
+          ],
+          "text": "每个字母在加垫前后指向同一个位置。表中同一行的两个数可以直接配对。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，方法；读数见台架振动记录，表 1",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method",
+            "data"
+          ]
+        }
+      ],
+      "notes": "强调配对的前提：位置不变。这样 A 点加垫前后的两根柱才有可比性。"
+    },
+    {
+      "layout": 5,
+      "role": "比较设计",
+      "claim": "比较在同一转速与同一测点下进行，形成三组配对读数。",
+      "refs": [
+        "method",
+        "data"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "每个测点都有一对前后读数",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "配对方式",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.2
+          ],
+          "text": "加垫前后各测一轮，每轮记录 A、B、C 三点的加速度有效值。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.5,
+            11.9,
+            1.2
+          ],
+          "text": "以 A 点为例，先读原底座一列，再读同一行的加垫后读数。B、C 两点也按此顺序比较。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，方法与表 1",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method",
+            "data"
+          ]
+        }
+      ],
+      "notes": "请沿同一行从左向右读。左边是原底座，右边是加垫后。这样比较时位置相同，下一页给出原始读数。"
+    },
+    {
+      "layout": 5,
+      "role": "数据来源",
+      "claim": "原表按测点列出两种支撑条件下的加速度有效值。",
+      "refs": [
+        "data",
+        "method"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "表 1 记录了三个测点的六次读数",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "加速度有效值（m/s²）",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "table",
+          "csv": "readings.csv",
+          "columns": [
+            "测点",
+            "原底座",
+            "加橡胶垫"
+          ],
+          "box": [
+            0.7,
+            2.25,
+            11.9,
+            3.25
+          ],
+          "font": "Microsoft YaHei",
+          "pt": 20,
+          "refs": [
+            "data"
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1，A–C 三行，原底座与加橡胶垫两列",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "data"
+          ]
+        }
+      ],
+      "notes": "说明表的结构，便于听众追问时定位。提醒数值保留两位小数，后面读数按原样念。"
+    },
+    {
+      "layout": 5,
+      "role": "主要结果",
+      "claim": "加垫后三个测点的加速度读数均低于各自原底座读数。",
+      "refs": [
+        "method",
+        "data"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "三个测点的振动读数均下降",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "chart",
+          "name": "三测点配对读数",
+          "box": [
+            0.7,
+            1.9,
+            11.9,
+            4.3
+          ],
+          "csv": "readings.csv",
+          "category": "测点",
+          "series": [
+            "原底座",
+            "加橡胶垫"
+          ],
+          "number_format": "0.00",
+          "chart": "column",
+          "unit": "加速度有效值 (m/s²)",
+          "refs": [
+            "data"
+          ],
+          "data_labels": true,
+          "label_pt": 14,
+          "gridlines": false
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.3,
+            11.9,
+            0.5
+          ],
+          "text": "表 1  ·  A 点从 1.20 降至 0.84 m/s²。每根柱对应一次读数。",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "color": "334D5A",
+          "refs": [
+            "method",
+            "data"
+          ],
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "A",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点从 {0} 降至 {1} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "data"
+          ]
+        }
+      ],
+      "notes": "先读 A 点两根柱，再沿横轴核对 B、C 两组。只描述三个位置的方向一致，不做统计显著性判断。"
+    },
+    {
+      "layout": 5,
+      "role": "逐点读数",
+      "claim": "三组配对读数分别为 1.20 与 0.84、1.05 与 0.80、0.95 与 0.72 m/s²。",
+      "refs": [
+        "data",
+        "method"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "逐点读数",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "按 A、B、C 顺序",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.0,
+            11.9,
+            0.7
+          ],
+          "text": "A 点：原底座 1.20，加橡胶垫 0.84 m/s²。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "A",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点：原底座 {0}，加橡胶垫 {1} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.8,
+            11.9,
+            0.7
+          ],
+          "text": "B 点：原底座 1.05，加橡胶垫 0.80 m/s²。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "B",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点：原底座 {0}，加橡胶垫 {1} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.6,
+            11.9,
+            0.7
+          ],
+          "text": "C 点：原底座 0.95，加橡胶垫 0.72 m/s²。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "C",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点：原底座 {0}，加橡胶垫 {1} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1，A–C 三行",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "data"
+          ]
+        }
+      ],
+      "notes": "逐个念数，让听众能核对自己的记录。数值必须与表一致，不要取整。"
+    },
+    {
+      "layout": 5,
+      "role": "配对比较",
+      "claim": "每一组的低读数都出现在加橡胶垫的那一次。",
+      "refs": [
+        "data",
+        "scope"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "三处读数的变化方向一致",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "方向",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.2
+          ],
+          "text": "三组配对中，加垫后的读数都低于同一测点的原底座读数。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.5,
+            11.9,
+            1.3
+          ],
+          "text": "本次记录没有给出差异的重复性测量，因此只能描述这一次观测的方向。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1；适用范围",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "data",
+            "scope"
+          ]
+        }
+      ],
+      "notes": "三个测点的变化方向相同。因为记录没有包含第二轮运行，接下来只比较本轮各点的读数差。"
+    },
+    {
+      "layout": 5,
+      "role": "读数差",
+      "claim": "本次观测中 A 点的加速度有效值降幅最大。",
+      "refs": [
+        "data",
+        "method"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "本次观测中，A 点的读数降幅最大",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "原底座读数减去加垫后读数",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.15,
+            11.9,
+            0.8
+          ],
+          "text": "A 点  1.20 − 0.84 = 0.36 m/s²",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "A",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点  {0} − {1} = {diff} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.13,
+            11.9,
+            0.8
+          ],
+          "text": "B 点  1.05 − 0.80 = 0.25 m/s²",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "B",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点  {0} − {1} = {diff} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            4.109999999999999,
+            11.9,
+            0.8
+          ],
+          "text": "C 点  0.95 − 0.72 = 0.23 m/s²",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A",
+          "cell_refs": [
+            {
+              "source": "data",
+              "key": "测点",
+              "row": "C",
+              "columns": [
+                "原底座",
+                "加橡胶垫"
+              ],
+              "pattern": "{row} 点  {0} − {1} = {diff} {unit}",
+              "unit": "m/s²",
+              "unit_ref": "method"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1，A–C 三行",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "data"
+          ]
+        }
+      ],
+      "notes": "把原底座读数减去同一测点的加垫后读数。A 点的差值最大。这里比较的是绝对差，不能据此推断不同工况下的表现。"
+    },
+    {
+      "layout": 5,
+      "role": "适用条件",
+      "claim": "结论适用于本次台架工况。",
+      "refs": [
+        "scope",
+        "method"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "换风机或改变转速后需要重新测量",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "范围",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.1,
+            11.9,
+            1.2
+          ],
+          "text": "结论限于这台风机、1200 r/min 转速与本次三个测点。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.5,
+            11.9,
+            1.2
+          ],
+          "text": "换台风机、改转速或换测点后需要重新测量，不能直接沿用本页读数。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，方法与适用范围",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "method",
+            "scope"
+          ]
+        }
+      ],
+      "notes": "把范围说清楚，避免听众把结论外推。转速和测点是本次比较的两个固定条件。"
+    },
+    {
+      "layout": 5,
+      "role": "限制与结论",
+      "claim": "本次观测方向一致，但重复性与测量不确定度尚未覆盖。",
+      "refs": [
+        "scope",
+        "data"
+      ],
+      "objects": [
+        {
+          "kind": "text",
+          "slot": 0,
+          "text": "限制与下一步",
+          "font": "Microsoft YaHei",
+          "pt": 30,
+          "bold": true,
+          "color": "18384A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            1.55,
+            11.9,
+            0.4
+          ],
+          "text": "限制",
+          "font": "Microsoft YaHei",
+          "pt": 15,
+          "bold": true,
+          "color": "226B71"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            2.0,
+            11.9,
+            1.0
+          ],
+          "text": "本轮三个测点的读数都降低了。现有记录无法估计重复性与测量不确定度。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            3.1,
+            11.9,
+            1.0
+          ],
+          "text": "建议先在相同条件下重复运行，记录各测点的波动范围，再考虑扩展到其他转速。",
+          "font": "Microsoft YaHei",
+          "pt": 21,
+          "color": "334D5A"
+        },
+        {
+          "kind": "text",
+          "box": [
+            0.7,
+            6.75,
+            11.9,
+            0.4
+          ],
+          "text": "来源  ·  台架振动记录，表 1 与适用范围",
+          "font": "Microsoft YaHei",
+          "pt": 13,
+          "color": "455C68",
+          "refs": [
+            "scope",
+            "data"
+          ]
+        }
+      ],
+      "notes": "收尾时把限制讲在前面，再说下一步。不要用一次观测去支持普适结论。"
+    }
+  ]
+}
