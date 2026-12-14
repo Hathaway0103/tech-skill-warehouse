@@ -1,0 +1,317 @@
+{
+  "title": "Synthetic teaching example",
+  "width_mm": 180,
+  "font": "auto",
+  "sources": {
+    "s1": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 1"
+    },
+    "s2": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 2"
+    },
+    "s3": {
+      "file": "example-source.txt",
+      "locator": {
+        "file": "example-source.txt",
+        "quote": "R activates cytosolic protein A. Protein A binds cytosolic protein B."
+      }
+    },
+    "s4": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 4"
+    },
+    "s5": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 5"
+    },
+    "data": {
+      "file": "example.csv",
+      "locator": "header and records 1-4"
+    },
+    "levels": {
+      "file": "example-levels.csv",
+      "locator": "header and data rows 2-3; synthetic values"
+    }
+  },
+  "panels": [
+    {
+      "id": "a",
+      "label": "a    Receptor feedback",
+      "layout": "auto",
+      "regions": [
+        {
+          "id": "outside",
+          "label": "Extracellular",
+          "fill": "#F6FAFB",
+          "stroke": "#C3D1D1",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "id": "membrane",
+          "label": "Membrane",
+          "fill": "#E1EFEB",
+          "stroke": "#C3D1D1",
+          "refs": [
+            "s1"
+          ]
+        },
+        {
+          "id": "cyto",
+          "label": "Cytosol",
+          "fill": "#F2F7FA",
+          "stroke": "#C3D1D1",
+          "refs": [
+            "s1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "L",
+          "label": "Signal L",
+          "entity_type": "signal",
+          "refs": [
+            "s2"
+          ],
+          "parent": "outside",
+          "shape": "ellipse",
+          "allowed_regions": [
+            "outside"
+          ]
+        },
+        {
+          "id": "R",
+          "label": "Receptor R",
+          "entity_type": "receptor",
+          "refs": [
+            "s2"
+          ],
+          "membrane": "membrane",
+          "allowed_regions": [
+            "membrane"
+          ]
+        },
+        {
+          "id": "A",
+          "label": "Protein A",
+          "entity_type": "protein",
+          "refs": [
+            "s3"
+          ],
+          "parent": "cyto",
+          "allowed_regions": [
+            "cyto"
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Protein B",
+          "entity_type": "protein",
+          "refs": [
+            "s3"
+          ],
+          "parent": "cyto",
+          "allowed_regions": [
+            "cyto"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "eLR",
+          "relation": "activate",
+          "refs": [
+            "s2"
+          ],
+          "from": "L",
+          "to": "R"
+        },
+        {
+          "id": "eRA",
+          "relation": "activate",
+          "refs": [
+            "s3"
+          ],
+          "from": "R",
+          "to": "A"
+        },
+        {
+          "id": "eAB",
+          "relation": "bind",
+          "refs": [
+            "s3"
+          ],
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "eBR",
+          "relation": "inhibit",
+          "refs": [
+            "s4"
+          ],
+          "from": "B",
+          "to": "R",
+          "certainty": "proposed"
+        }
+      ],
+      "encodings": [
+        {
+          "id": "abundance",
+          "channel": "fill",
+          "targets": [
+            "A",
+            "B"
+          ],
+          "source": "levels",
+          "join": {
+            "id": "entity"
+          },
+          "column": "signal",
+          "title": "Protein signal (a.u.)",
+          "scale": {
+            "kind": "linear",
+            "domain": [
+              0,
+              4
+            ],
+            "range": [
+              "#F1F9F9",
+              "#56B9B4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "label": "b    Synthetic measurements",
+      "view": [
+        420,
+        680
+      ],
+      "charts": [
+        {
+          "id": "timecourse",
+          "kind": "line",
+          "file": "example.csv",
+          "x": 80,
+          "y": 76,
+          "w": 310,
+          "h": 164,
+          "x_column": "time_min",
+          "x_label": "Time (min)",
+          "y_label": "Signal (a.u.)",
+          "x_ticks": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "y_domain": [
+            0.88,
+            3.12
+          ],
+          "y_ticks": [
+            1,
+            2,
+            3
+          ],
+          "legend_at": [
+            277,
+            45
+          ],
+          "series": [
+            {
+              "id": "signal",
+              "label": "Signal",
+              "column": "signal_au"
+            }
+          ],
+          "refs": [
+            "s5",
+            "data"
+          ]
+        },
+        {
+          "id": "level",
+          "kind": "bar",
+          "x_kind": "category",
+          "x": 80,
+          "y": 390,
+          "w": 310,
+          "h": 164,
+          "legend_at": [
+            277,
+            359
+          ],
+          "file": "example-levels.csv",
+          "x_column": "entity",
+          "x_label": "Protein",
+          "y_label": "Signal (a.u.)",
+          "y_domain": [
+            0,
+            4
+          ],
+          "y_ticks": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "series": [
+            {
+              "id": "signal",
+              "label": "Signal",
+              "column": "signal",
+              "color": "#228981"
+            }
+          ],
+          "refs": [
+            "levels"
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "id": "time-label",
+          "label": "Time course",
+          "x": 40,
+          "y": 50,
+          "refs": [
+            "s5"
+          ],
+          "bold": true,
+          "size": 18
+        },
+        {
+          "id": "protein-label",
+          "label": "Protein levels",
+          "x": 40,
+          "y": 364,
+          "refs": [
+            "levels"
+          ],
+          "bold": true,
+          "size": 18
+        },
+        {
+          "id": "note",
+          "label": "教学示例 · Synthetic data",
+          "x": 40,
+          "y": 650,
+          "refs": [
+            "s1",
+            "s5"
+          ],
+          "size": 16
+        }
+      ]
+    }
+  ]
+}
