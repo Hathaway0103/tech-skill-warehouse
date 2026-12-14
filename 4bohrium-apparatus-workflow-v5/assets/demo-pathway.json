@@ -1,0 +1,352 @@
+{
+  "title": "Synthetic example | Signalling and feedback",
+  "version": "synthetic-3",
+  "view": [
+    1180,
+    548
+  ],
+  "width_mm": 190,
+  "height_mm": 88.23729,
+  "font": "sans-serif",
+  "sources": {
+    "egf_egfr": {
+      "file": "demo-pathway-source.txt",
+      "locator": "Line 3 (label)",
+      "version": "synthetic"
+    },
+    "ras_cycle": {
+      "file": "demo-pathway-source.txt",
+      "locator": "Line 4 (label)",
+      "version": "synthetic"
+    },
+    "mapk_cascade": {
+      "file": "demo-pathway-source.txt",
+      "locator": "Line 5 (label)",
+      "version": "synthetic"
+    },
+    "feedback": {
+      "file": "demo-pathway-source.txt",
+      "locator": "Line 6 (label)",
+      "version": "synthetic"
+    },
+    "layout": {
+      "file": "demo-pathway-source.txt",
+      "locator": "Diagram convention, last paragraph",
+      "version": "synthetic"
+    }
+  },
+  "regions": [
+    {
+      "id": "cytosol",
+      "label": "Cytosol",
+      "x": 32,
+      "y": 190,
+      "w": 1116,
+      "h": 265,
+      "fill": "#F7FAFC",
+      "refs": [
+        "layout"
+      ],
+      "dash": true
+    },
+    {
+      "id": "membrane",
+      "label": "",
+      "x": 32,
+      "y": 147,
+      "w": 1116,
+      "h": 43,
+      "fill": "#E7EDF3",
+      "refs": [
+        "layout"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "egf",
+      "label": "EGF",
+      "x": 110,
+      "y": 59,
+      "w": 110,
+      "h": 43,
+      "fill": "#E8F3F7",
+      "refs": [
+        "egf_egfr",
+        "layout"
+      ]
+    },
+    {
+      "id": "egfr",
+      "label": "EGFR",
+      "x": 100,
+      "y": 139,
+      "w": 130,
+      "h": 60,
+      "fill": "#E8F3F7",
+      "refs": [
+        "egf_egfr",
+        "layout"
+      ]
+    },
+    {
+      "id": "sos",
+      "label": "SOS",
+      "x": 100,
+      "y": 292,
+      "w": 130,
+      "h": 48,
+      "fill": "#DCE9F5",
+      "refs": [
+        "ras_cycle",
+        "layout"
+      ],
+      "parent": "cytosol"
+    },
+    {
+      "id": "ras",
+      "label": "RAS-GDP",
+      "x": 302,
+      "y": 190,
+      "w": 136,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "ras_cycle",
+        "layout"
+      ],
+      "parent": "cytosol"
+    },
+    {
+      "id": "rasgtp",
+      "label": "RAS-GTP",
+      "x": 590,
+      "y": 190,
+      "w": 136,
+      "h": 50,
+      "fill": "#E1F0E9",
+      "refs": [
+        "ras_cycle",
+        "layout"
+      ],
+      "parent": "cytosol"
+    },
+    {
+      "id": "raf",
+      "label": "RAF",
+      "x": 930,
+      "y": 190,
+      "w": 134,
+      "h": 50,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade",
+        "layout"
+      ],
+      "parent": "cytosol"
+    },
+    {
+      "id": "mek",
+      "label": "MEK",
+      "x": 930,
+      "y": 292,
+      "w": 134,
+      "h": 48,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade",
+        "layout"
+      ],
+      "parent": "cytosol"
+    },
+    {
+      "id": "erk",
+      "label": "ERK",
+      "x": 590,
+      "y": 292,
+      "w": 136,
+      "h": 48,
+      "fill": "#E8F3F7",
+      "refs": [
+        "mapk_cascade",
+        "layout"
+      ],
+      "parent": "cytosol"
+    }
+  ],
+  "edges": [
+    {
+      "id": "egf-egfr",
+      "from": "egf",
+      "to": "egfr",
+      "kind": "activate",
+      "label": "Binding",
+      "label_at": [
+        215,
+        124
+      ],
+      "refs": [
+        "egf_egfr"
+      ]
+    },
+    {
+      "id": "egfr-sos",
+      "from": "egfr",
+      "to": "sos",
+      "kind": "flow",
+      "label": "Recruitment",
+      "label_at": [
+        218,
+        261
+      ],
+      "refs": [
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "sos-loading",
+      "from": "sos",
+      "to": "rasgtp",
+      "kind": "activate",
+      "label": "SOS promotes GTP loading",
+      "label_at": [
+        416,
+        305
+      ],
+      "refs": [
+        "ras_cycle"
+      ],
+      "via": [
+        [
+          544,
+          316
+        ],
+        [
+          544,
+          265
+        ],
+        [
+          658,
+          265
+        ]
+      ]
+    },
+    {
+      "id": "ras-rasgtp",
+      "from": "ras",
+      "to": "rasgtp",
+      "kind": "reversible",
+      "label": "Loading / hydrolysis",
+      "label_at": [
+        514,
+        207
+      ],
+      "refs": [
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "rasgtp-raf",
+      "from": "rasgtp",
+      "to": "raf",
+      "kind": "flow",
+      "label": "Recruitment",
+      "label_at": [
+        828,
+        207
+      ],
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "raf-mek",
+      "from": "raf",
+      "to": "mek",
+      "kind": "flow",
+      "label": "Phosphorylation",
+      "label_at": [
+        1064,
+        269
+      ],
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "mek-erk",
+      "from": "mek",
+      "to": "erk",
+      "kind": "flow",
+      "label": "Phosphorylation",
+      "label_at": [
+        828,
+        307
+      ],
+      "refs": [
+        "mapk_cascade"
+      ]
+    },
+    {
+      "id": "erk-sos",
+      "from": "erk",
+      "to": "sos",
+      "kind": "inhibit",
+      "label": "Feedback via SOS phosphorylation",
+      "label_at": [
+        410,
+        397
+      ],
+      "refs": [
+        "feedback"
+      ],
+      "via": [
+        [
+          658,
+          407
+        ],
+        [
+          165,
+          407
+        ]
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "panel-a",
+      "label": "EGFR–RAS–MAPK  /  Feedback on SOS",
+      "x": 42,
+      "y": 36,
+      "size": 22,
+      "bold": true,
+      "refs": [
+        "feedback",
+        "mapk_cascade",
+        "egf_egfr",
+        "ras_cycle"
+      ]
+    },
+    {
+      "id": "membrane-name",
+      "label": "Plasma membrane",
+      "x": 964,
+      "y": 173,
+      "size": 15,
+      "refs": [
+        "layout"
+      ]
+    },
+    {
+      "id": "demo-note",
+      "label": "Synthetic example   /   Arrows show the labelled action. Open ends indicate exchange. A T-bar marks inhibition.",
+      "x": 42,
+      "y": 507,
+      "size": 15,
+      "refs": [
+        "ras_cycle",
+        "feedback"
+      ]
+    }
+  ]
+}

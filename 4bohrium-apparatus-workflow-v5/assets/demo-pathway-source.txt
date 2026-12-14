@@ -1,0 +1,13 @@
+Synthetic signalling summary for demo-pathway.json.
+Lines are fabricated for format demonstration only and must not be cited as biology.
+
+Line 3: EGF binds the extracellular domain of EGFR and activates the receptor.
+Line 4: Activated EGFR recruits SOS, which loads GTP onto RAS-GDP; GAP-driven
+        hydrolysis returns RAS-GTP to RAS-GDP, so the exchange is reversible.
+Line 5: RAS-GTP recruits RAF to the membrane; RAF phosphorylates MEK, and MEK
+        phosphorylates ERK. This is the canonical kinase cascade order.
+Line 6: ERK phosphorylates SOS and thereby inhibits further RAS loading, a
+        negative feedback that closes the loop.
+
+Diagram convention (synthetic only): place EGF outside, EGFR spanning the membrane,
+RAS states and recruited RAF at the inner face, and SOS, MEK and ERK in the cytosol.

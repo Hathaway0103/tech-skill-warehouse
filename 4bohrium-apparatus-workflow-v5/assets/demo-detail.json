@@ -1,0 +1,492 @@
+{
+  "title": "Water loop   /   Test port detail",
+  "caption": "Synthetic example",
+  "version": "synthetic-1",
+  "font": "sans-serif",
+  "width_mm": 190,
+  "sources": {
+    "a1": {
+      "file": "demo-source.txt",
+      "locator": "Apparatus A1",
+      "version": "synthetic-1"
+    },
+    "a2": {
+      "file": "demo-source.txt",
+      "locator": "Apparatus A2",
+      "version": "synthetic-1"
+    },
+    "a3": {
+      "file": "demo-source.txt",
+      "locator": "Apparatus A3",
+      "version": "synthetic-1"
+    },
+    "pressure": {
+      "file": "example-source.txt",
+      "locator": "Data paragraph, lines 6–8"
+    },
+    "table": {
+      "file": "example.csv",
+      "locator": "lines 2–6, columns Time_min, Run_A_kPa, Run_B_kPa"
+    }
+  },
+  "components": [
+    {
+      "id": "reservoir",
+      "label": "Reservoir",
+      "slot": [
+        0,
+        0
+      ],
+      "symbol": "vessel",
+      "refs": [
+        "a1",
+        "a2"
+      ],
+      "ports": {
+        "out": {
+          "side": "R",
+          "refs": [
+            "a1"
+          ]
+        },
+        "return_in": {
+          "side": "T",
+          "refs": [
+            "a2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pump",
+      "label": "Pump",
+      "slot": [
+        1,
+        0
+      ],
+      "symbol": "pump",
+      "refs": [
+        "a1"
+      ],
+      "ports": {
+        "in": {
+          "side": "L",
+          "refs": [
+            "a1"
+          ]
+        },
+        "out": {
+          "side": "R",
+          "refs": [
+            "a1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Filter",
+      "slot": [
+        2,
+        0
+      ],
+      "symbol": "filter",
+      "refs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "ports": {
+        "in": {
+          "side": "L",
+          "refs": [
+            "a1"
+          ]
+        },
+        "out": {
+          "side": "R",
+          "refs": [
+            "a2"
+          ]
+        },
+        "bypass": {
+          "side": "T",
+          "refs": [
+            "a2"
+          ]
+        },
+        "test": {
+          "side": "B",
+          "refs": [
+            "a3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "collection",
+      "label": "Collection\nvessel",
+      "slot": [
+        3,
+        0
+      ],
+      "symbol": "vessel",
+      "refs": [
+        "a2"
+      ],
+      "ports": {
+        "in": {
+          "side": "L",
+          "refs": [
+            "a2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sensor",
+      "label": "Pressure\nsensor",
+      "slot": [
+        2,
+        1
+      ],
+      "symbol": "sensor",
+      "refs": [
+        "a3"
+      ],
+      "ports": {
+        "mount": {
+          "side": "T",
+          "refs": [
+            "a3"
+          ]
+        },
+        "signal": {
+          "side": "R",
+          "refs": [
+            "a3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "monitor",
+      "label": "Monitor",
+      "slot": [
+        3,
+        1
+      ],
+      "symbol": "controller",
+      "refs": [
+        "a3"
+      ],
+      "ports": {
+        "input": {
+          "side": "L",
+          "refs": [
+            "a3"
+          ]
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "water-feed",
+      "from": [
+        "reservoir",
+        "out"
+      ],
+      "to": [
+        "pump",
+        "in"
+      ],
+      "semantic": "material",
+      "refs": [
+        "a1"
+      ]
+    },
+    {
+      "id": "pump-discharge",
+      "from": [
+        "pump",
+        "out"
+      ],
+      "to": [
+        "filter",
+        "in"
+      ],
+      "semantic": "material",
+      "refs": [
+        "a1"
+      ]
+    },
+    {
+      "id": "collection-flow",
+      "from": [
+        "filter",
+        "out"
+      ],
+      "to": [
+        "collection",
+        "in"
+      ],
+      "semantic": "material",
+      "refs": [
+        "a2"
+      ]
+    },
+    {
+      "id": "bypass-return",
+      "from": [
+        "filter",
+        "bypass"
+      ],
+      "to": [
+        "reservoir",
+        "return_in"
+      ],
+      "semantic": "return",
+      "refs": [
+        "a2"
+      ],
+      "label": "Bypass",
+      "label_at": [
+        398,
+        81
+      ],
+      "via": [
+        [
+          662,
+          90
+        ],
+        [
+          134,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "test-mount",
+      "from": [
+        "filter",
+        "test"
+      ],
+      "to": [
+        "sensor",
+        "mount"
+      ],
+      "semantic": "assembly",
+      "refs": [
+        "a3"
+      ]
+    },
+    {
+      "id": "reading",
+      "from": [
+        "sensor",
+        "signal"
+      ],
+      "to": [
+        "monitor",
+        "input"
+      ],
+      "semantic": "signal",
+      "refs": [
+        "a3"
+      ]
+    }
+  ],
+  "view": [
+    1060,
+    700
+  ],
+  "regions": [
+    {
+      "id": "inset",
+      "label": "B    Test port   /   schematic, not to scale",
+      "x": 48,
+      "y": 226,
+      "w": 467,
+      "h": 124,
+      "refs": [
+        "a3"
+      ],
+      "note": "Enlarges filter.test and sensor.mount; repeated symbols denote the same pair."
+    }
+  ],
+  "geometry": [
+    {
+      "id": "focus",
+      "tag": "rect",
+      "attrs": {
+        "x": 645,
+        "y": 180,
+        "width": 34,
+        "height": 68,
+        "rx": 5
+      },
+      "refs": [
+        "a3"
+      ],
+      "stroke": "#A0521E",
+      "note": "Location on test-mount"
+    },
+    {
+      "id": "leader",
+      "tag": "polyline",
+      "attrs": {
+        "points": "645,214 466,214 466,226"
+      },
+      "refs": [
+        "a3"
+      ],
+      "stroke": "#A0521E",
+      "note": "Leader only, no flow"
+    },
+    {
+      "id": "junction",
+      "tag": "line",
+      "attrs": {
+        "x1": 135,
+        "x2": 135,
+        "y1": 285,
+        "y2": 315
+      },
+      "refs": [
+        "a3"
+      ],
+      "stroke": "#586979",
+      "line_width": 3,
+      "note": "Same contact as test-mount"
+    },
+    {
+      "id": "pin0",
+      "tag": "circle",
+      "attrs": {
+        "cx": 135,
+        "cy": 275,
+        "r": 10
+      },
+      "fill": "#EDF4F6",
+      "refs": [
+        "a3"
+      ]
+    },
+    {
+      "id": "pin1",
+      "tag": "circle",
+      "attrs": {
+        "cx": 135,
+        "cy": 325,
+        "r": 10
+      },
+      "fill": "#EDF4F6",
+      "refs": [
+        "a3"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "detail-0",
+      "x": 164,
+      "y": 281,
+      "label": "Lower test port on filter",
+      "refs": [
+        "a3"
+      ],
+      "size": 16
+    },
+    {
+      "id": "detail-1",
+      "x": 164,
+      "y": 334,
+      "label": "Sensor mount",
+      "refs": [
+        "a3"
+      ],
+      "size": 16
+    },
+    {
+      "id": "detail-2",
+      "x": 48,
+      "y": 442,
+      "label": "C    Pressure drop   /   independent synthetic runs",
+      "refs": [
+        "pressure",
+        "table"
+      ],
+      "size": 16
+    },
+    {
+      "id": "panel-a",
+      "x": 18,
+      "y": 65,
+      "size": 15,
+      "label": "A",
+      "decorative": true
+    }
+  ],
+  "charts": [
+    {
+      "id": "pressure-chart",
+      "kind": "line",
+      "x_kind": "numeric",
+      "file": "example.csv",
+      "x": 120,
+      "y": 469,
+      "w": 714,
+      "h": 154,
+      "x_column": "Time_min",
+      "x_label": "Time (min)",
+      "y_label": "Pressure drop (kPa)",
+      "x_domain": [
+        -0.6,
+        20.6
+      ],
+      "x_ticks": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "y_domain": [
+        3,
+        9
+      ],
+      "y_ticks": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "missing": "gap",
+      "legend_at": [
+        877,
+        495
+      ],
+      "refs": [
+        "pressure",
+        "table"
+      ],
+      "series": [
+        {
+          "id": "run_a",
+          "label": "Run A",
+          "column": "Run_A_kPa"
+        },
+        {
+          "id": "run_b",
+          "label": "Run B",
+          "column": "Run_B_kPa",
+          "dash": "7 4"
+        }
+      ]
+    }
+  ]
+}
