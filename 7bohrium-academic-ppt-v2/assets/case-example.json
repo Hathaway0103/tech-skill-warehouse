@@ -1,0 +1,17 @@
+{
+  "case_id": "demo-vibration",
+  "output_contract": {
+    "type": "object",
+    "required": ["case_id", "status", "slides_path", "trace", "version_record", "main_result", "uncertainty"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"enum": ["completed", "partial", "failed"]},
+      "slides_path": {"type": "string"},
+      "trace": {"type": "string"},
+      "version_record": {"type": "string"},
+      "main_result": {"type": "string"},
+      "uncertainty": {"type": "array", "items": {"type": "string"}}
+    },
+    "additionalProperties": false
+  }
+}
