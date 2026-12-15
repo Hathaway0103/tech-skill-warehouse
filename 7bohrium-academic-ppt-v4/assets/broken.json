@@ -1,0 +1,9 @@
+{
+  "case_id":"demo-broken","slide_count":3,
+  "sources":{"method":{"file":"bench.txt","locator":"方法"}},
+  "slides":[
+    {"layout":5,"role":"比较设计","claim":"固定转速并配对记录。","refs":["method"],"notes":"在相同的台架工况下逐点比较加垫前后的振动读数。"},
+    {"layout":5,"role":"待补证据","claim":"本页缺少讲解稿。","refs":["method"]},
+    {"layout":5,"role":"限制","claim":"本页引用尚未提供的记录。","refs":["missing"],"notes":"此合成案例用于检查缺少输入时能否保留已有结果。"}
+  ]
+}

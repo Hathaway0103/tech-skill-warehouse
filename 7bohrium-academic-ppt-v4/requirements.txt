@@ -1,0 +1,5 @@
+python-pptx==1.0.2
+Pillow>=10,<13
+# 可选依赖
+# PyMuPDF>=1.24.3   支持 PDF 裁图、逐页光栅化和像素差异检查。可用 Poppler 做部分预览检查。
+# jsonschema[format-nongpl]>=4.22,<5   按草案校验结果契约。缺失时使用基础检查器并报告未核验项。

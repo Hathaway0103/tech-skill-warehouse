@@ -1,0 +1,46 @@
+{
+  "case_id": "demo-template-12",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "editable_source",
+      "export_artifact",
+      "content_map",
+      "compliance_checks",
+      "exceptions"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "completed",
+          "partial",
+          "failed"
+        ]
+      },
+      "editable_source": {
+        "type": "string"
+      },
+      "export_artifact": {
+        "type": "string"
+      },
+      "content_map": {
+        "type": "string"
+      },
+      "compliance_checks": {
+        "type": "string"
+      },
+      "exceptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}
