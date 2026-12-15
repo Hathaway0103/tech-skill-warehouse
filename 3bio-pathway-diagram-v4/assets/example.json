@@ -1,0 +1,319 @@
+{
+  "version": "demo-1",
+  "title": "Illustrative receptor feedback",
+  "view": [
+    1020,
+    555
+  ],
+  "font": "auto",
+  "width_mm": 200,
+  "sources": {
+    "s1": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 1"
+    },
+    "s2": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 2"
+    },
+    "s3": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 3"
+    },
+    "s4": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 4"
+    },
+    "s5": {
+      "file": "example-source.txt",
+      "locator": "numbered statement 5"
+    },
+    "data": {
+      "file": "example.csv",
+      "locator": "header and records 1-4"
+    },
+    "levels": {
+      "file": "example-levels.csv",
+      "locator": "header and data rows 2-3; synthetic values"
+    }
+  },
+  "regions": [
+    {
+      "id": "outside",
+      "label": "Extracellular",
+      "x": 28,
+      "y": 78,
+      "w": 535,
+      "h": 85,
+      "fill": "#F6FAFB",
+      "stroke": "#C3D1D1",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "id": "membrane",
+      "label": "Membrane",
+      "x": 28,
+      "y": 166,
+      "w": 535,
+      "h": 36,
+      "fill": "#E1EFEB",
+      "stroke": "#C3D1D1",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cyto",
+      "label": "Cytosol",
+      "x": 28,
+      "y": 205,
+      "w": 535,
+      "h": 220,
+      "fill": "#F2F7FA",
+      "stroke": "#C3D1D1",
+      "refs": [
+        "s1"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "L",
+      "label": "Signal L",
+      "x": 185,
+      "y": 91,
+      "w": 112,
+      "h": 40,
+      "entity_type": "signal",
+      "refs": [
+        "s2"
+      ],
+      "parent": "outside",
+      "shape": "ellipse"
+    },
+    {
+      "id": "R",
+      "label": "Receptor R",
+      "x": 174,
+      "y": 159,
+      "w": 134,
+      "h": 50,
+      "entity_type": "receptor",
+      "refs": [
+        "s2"
+      ],
+      "membrane": "membrane"
+    },
+    {
+      "id": "A",
+      "label": "Protein A",
+      "x": 181,
+      "y": 278,
+      "w": 120,
+      "h": 44,
+      "entity_type": "protein",
+      "refs": [
+        "s3"
+      ],
+      "parent": "cyto"
+    },
+    {
+      "id": "B",
+      "label": "Protein B",
+      "x": 393,
+      "y": 278,
+      "w": 120,
+      "h": 44,
+      "entity_type": "protein",
+      "refs": [
+        "s3"
+      ],
+      "parent": "cyto"
+    }
+  ],
+  "edges": [
+    {
+      "id": "eLR",
+      "relation": "activate",
+      "refs": [
+        "s2"
+      ],
+      "from": "L",
+      "to": "R",
+      "label_at": [
+        305,
+        146
+      ]
+    },
+    {
+      "id": "eRA",
+      "relation": "activate",
+      "refs": [
+        "s3"
+      ],
+      "from": "R",
+      "to": "A",
+      "label_at": [
+        284,
+        249
+      ]
+    },
+    {
+      "id": "eAB",
+      "relation": "bind",
+      "refs": [
+        "s3"
+      ],
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "eBR",
+      "relation": "inhibit",
+      "refs": [
+        "s4"
+      ],
+      "from": "B",
+      "to": "R",
+      "certainty": "proposed",
+      "via": [
+        [
+          453,
+          184
+        ]
+      ],
+      "label_at": [
+        380,
+        176
+      ]
+    }
+  ],
+  "legend": {
+    "at": [
+      612,
+      115
+    ]
+  },
+  "labels": [
+    {
+      "id": "heading",
+      "x": 28,
+      "y": 47,
+      "label": "受体反馈 · Receptor feedback",
+      "size": 30,
+      "bold": true,
+      "refs": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "legend-title",
+      "x": 612,
+      "y": 86,
+      "label": "Interactions",
+      "size": 19,
+      "bold": true,
+      "decorative": true
+    },
+    {
+      "id": "chart-title",
+      "x": 612,
+      "y": 232,
+      "label": "Signal over time",
+      "size": 19,
+      "bold": true,
+      "refs": [
+        "s5"
+      ]
+    },
+    {
+      "id": "caption",
+      "x": 28,
+      "y": 454,
+      "label": "Illustrative model and synthetic measurements",
+      "size": 14,
+      "refs": [
+        "s5"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "timecourse",
+      "kind": "line",
+      "file": "example.csv",
+      "x": 672,
+      "y": 265,
+      "w": 204,
+      "h": 105,
+      "x_column": "time_min",
+      "x_label": "Time (min)",
+      "y_label": "Signal (a.u.)",
+      "x_ticks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "y_domain": [
+        0.88,
+        3.12
+      ],
+      "y_ticks": [
+        1,
+        2,
+        3
+      ],
+      "legend_at": [
+        916,
+        278
+      ],
+      "series": [
+        {
+          "id": "signal",
+          "label": "Signal",
+          "column": "signal_au"
+        }
+      ],
+      "refs": [
+        "s5",
+        "data"
+      ]
+    }
+  ],
+  "encodings": [
+    {
+      "id": "abundance",
+      "channel": "fill",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "source": "levels",
+      "join": {
+        "id": "entity"
+      },
+      "column": "signal",
+      "min": 0,
+      "title": "蛋白信号 (a.u.)",
+      "legend_at": [
+        612,
+        450
+      ],
+      "bins": [
+        {
+          "max": 2,
+          "style": "#D7EDEA"
+        },
+        {
+          "max": 4,
+          "style": "#92C8CB"
+        }
+      ]
+    }
+  ]
+}

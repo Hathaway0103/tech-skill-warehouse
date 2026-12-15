@@ -1,0 +1,22 @@
+{
+  "version": "demo-2",
+  "sources": {
+    "edit": {
+      "file": "example-source.txt",
+      "locator": "last line, Edit request"
+    }
+  },
+  "operations": [
+    {
+      "id": "A",
+      "path": [
+        1
+      ],
+      "op": "set_text",
+      "value": "Protein A1",
+      "refs": [
+        "edit"
+      ]
+    }
+  ]
+}
